@@ -1,0 +1,64 @@
+# ------------------------------------
+# Project-specific ignored files
+# ------------------------------------
+# Environment variables
+.env
+.flaskenv
+
+# Log files
+*.log
+logs/
+prompt.pages
+# ------------------------------------
+# IDE and OS-specific ignored files
+# ------------------------------------
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# ------------------------------------
+# Python-specific ignored files
+# ------------------------------------
+# Byte-code files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+# This is a critical one for a collaborative project
+.venv/
+env/
+venv/
+/venv
+Venv/
+
+# Package distribution
+dist/
+build/
+*.egg-info/
+
+# Jupyter Notebook files
+.ipynb_checkpoints
+
+# ------------------------------------
+# Frontend-specific ignored files
+# ------------------------------------
+# Node modules
+node_modules/
+
+# Build directory for React
+/build
+
+# ------------------------------------
+# Cloudflare Tunnel
+# ------------------------------------
+# Cloudflare credentials
+.cloudflared/
+*.json
