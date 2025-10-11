@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: localhost
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: langchain_rag_app
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      DB_HOST: db
+      FAISS_INDEX_DIR: /data/faiss
+    volumes:
+      - ./app:/app               # bind mount your source code
+      - /Volumes/PortableSSD/workspaces/student-study-buddy/faiss:/data/faiss
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+# Named volume for Postgres persistence
+volumes:
+  postgres_data:

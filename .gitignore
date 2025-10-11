@@ -62,3 +62,7 @@ node_modules/
 # Cloudflare credentials
 .cloudflared/
 *.json
+faiss
+images
+video
+._*
